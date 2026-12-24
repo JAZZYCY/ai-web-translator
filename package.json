@@ -1,0 +1,20 @@
+{
+  "name": "ai-web-translator",
+  "version": "2.0.0",
+  "license": "MPL-2.0",
+  "description": "Free open-source offline & AI bilingual web and academic paper reader extension",
+  "scripts": {
+    "test": "node test/unit.test.js && node test/e2e.transport.test.js && node test/browser.test.js && node test/reading.test.js && node test/bundled.test.js && node test/features.test.js",
+    "test:unit": "node test/unit.test.js",
+    "test:transport": "node test/e2e.transport.test.js",
+    "test:browser": "node test/browser.test.js",
+    "test:features": "node test/features.test.js",
+    "shots": "node test/screenshot.js",
+    "zip": "python package.py",
+    "test:reading": "node test/reading.test.js",
+    "test:native": "node test/native.test.js"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.1"
+  }
+}

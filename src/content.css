@@ -1,0 +1,99 @@
+/* Injected into the page (extension floating UI lives in an isolated Shadow Root). */
+
+.aiwt-block {
+  display: block !important;
+  margin: 0.32em 0 0.6em 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: 1.68 !important;
+  letter-spacing: 0.01em !important;
+  color: inherit;
+  opacity: 0.9;
+  text-align: inherit;
+  white-space: pre-wrap !important;
+  overflow-wrap: break-word !important;
+  word-break: normal !important;
+  transition: opacity 0.18s ease, filter 0.2s ease, border-color 0.18s ease;
+}
+
+/* When injected inside a flex/grid item, blockquote, or bordered meta block */
+.aiwt-block.aiwt-inside-block {
+  margin: 0.36em 0 0.08em 0 !important;
+  width: 100%;
+  flex-basis: 100%;
+}
+
+/* Theme 1: Classic subtle hierarchy (default) */
+.aiwt-block[data-aiwt-theme="classic"] {
+  opacity: 0.88;
+}
+
+/* Theme 2: Academic left accent bar */
+.aiwt-block[data-aiwt-theme="quote"] {
+  border-left: 2.5px solid rgba(59, 130, 246, 0.55) !important;
+  padding-left: 0.68em !important;
+  opacity: 0.94;
+}
+
+/* Theme 3: Dashed annotation underline */
+.aiwt-block[data-aiwt-theme="underline"] {
+  text-decoration: underline dashed rgba(74, 144, 226, 0.42) !important;
+  text-underline-offset: 0.26em !important;
+  text-decoration-thickness: 1px !important;
+}
+
+/* Theme 4: Active reading / anti-spoiler blur until hover */
+.aiwt-block[data-aiwt-theme="learning"] {
+  filter: blur(5px);
+  opacity: 0.78;
+  cursor: pointer;
+}
+.aiwt-block[data-aiwt-theme="learning"]:hover,
+.aiwt-block[data-aiwt-theme="learning"]:focus-within,
+.aiwt-block[data-aiwt-theme="learning"][data-aiwt-reveal="1"] {
+  filter: none;
+  opacity: 0.95;
+}
+
+/* In-place AI refined paragraph indicator */
+.aiwt-block[data-aiwt-refined="1"] {
+  border-left: 2.5px solid rgba(16, 185, 129, 0.65) !important;
+  padding-left: 0.68em !important;
+  opacity: 0.97;
+}
+
+.aiwt-block[data-aiwt-refining="1"] {
+  opacity: 0.55;
+}
+
+.aiwt-src-hidden {
+  display: none !important;
+}
+
+/* Error block — fixed left border previously clobbered by border-left: 0 !important */
+.aiwt-block[data-aiwt-error] {
+  border-left: 3px solid rgba(226, 74, 74, 0.75) !important;
+  padding: 0.16em 0.6em !important;
+  background: rgba(226, 74, 74, 0.07) !important;
+  border-radius: 0 4px 4px 0 !important;
+  color: #c0392b !important;
+  font-size: 0.9em !important;
+  cursor: pointer !important;
+}
+
+.aiwt-block.aiwt-heading {
+  display: inline-block !important;
+  margin: 0 0 0 0.45em !important;
+  padding-left: 0 !important;
+  border-left: 0 !important;
+  line-height: inherit !important;
+  max-width: 100%;
+  font-weight: inherit;
+}
+
+.aiwt-block .aiwt-math-tex {
+  font-family: "Cambria Math", "Latin Modern Math", Georgia, serif;
+  padding: 0 0.12em;
+}

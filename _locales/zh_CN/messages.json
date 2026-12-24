@@ -1,0 +1,29 @@
+{
+  "extName": {
+    "message": "AI Web Translator · 开源离线与 AI 双语翻译"
+  },
+  "extDesc": {
+    "message": "免费开源的双语网页与论文阅读扩展。内置离线英译中模型，断网即用无需填 Key；支持公式保护、云端 AI 精译与双语 Markdown/PDF 导出。"
+  },
+  "actionTitle": {
+    "message": "AI Web Translator 双语阅读"
+  },
+  "cmdToggle": {
+    "message": "双语翻译 / 还原当前网页"
+  },
+  "menuSelection": {
+    "message": "翻译选中文字"
+  },
+  "menuRefine": {
+    "message": "用云端 AI 原地精译此段"
+  },
+  "menuPage": {
+    "message": "整页双语翻译"
+  },
+  "menuExportMd": {
+    "message": "导出当前页为双语 Markdown"
+  },
+  "menuRestore": {
+    "message": "还原原文"
+  }
+}

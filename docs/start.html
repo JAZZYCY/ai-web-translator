@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>开始双语阅读 · AI Web Translator v2.0</title>
+<style>
+  :root {
+    --bg: #0f141c; --card: #161d27; --line: #273447;
+    --text: #e4ecf5; --muted: #8e9fb4; --accent: #3b82f6; --ok: #10b981;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --line: #e2e8f0;
+      --text: #1e293b; --muted: #64748b; --accent: #2563eb; --ok: #059669;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.75 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", system-ui, sans-serif;
+  }
+  main { max-width: 46rem; margin: 7vh auto; padding: 0 1.5rem 4rem; }
+  .badge {
+    display: inline-block; padding: 3px 10px; border-radius: 999px;
+    font-size: 12.5px; font-weight: 600; background: rgba(59,130,246,.14); color: var(--accent);
+  }
+  h1 { font-size: 2.1rem; letter-spacing: -.03em; margin: .6rem 0 .5rem; line-height: 1.25; }
+  .lead { color: var(--muted); margin: 0 0 1.8rem; font-size: 1.05rem; }
+  .demo-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 1.4rem 1.6rem; margin-bottom: 1.8rem; box-shadow: 0 8px 24px rgba(0,0,0,.08);
+  }
+  blockquote {
+    margin: 0 0 1rem; padding-left: .9rem; border-left: 3px solid var(--accent);
+    font-size: 1.2rem; font-family: Georgia, serif;
+  }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  button, a.btn-link {
+    cursor: pointer; background: var(--accent); color: #fff; border: 0;
+    border-radius: 8px; padding: .6rem 1.15rem; font: inherit; font-size: 14.5px;
+    font-weight: 600; text-decoration: none; display: inline-block;
+  }
+  a.btn-link.ghost {
+    background: transparent; color: var(--text); border: 1px solid var(--line); font-weight: 500;
+  }
+  button:disabled { opacity: .65; cursor: wait; }
+  #result {
+    margin: .9rem 0 0; padding: .65rem .9rem; border-radius: 8px;
+    background: rgba(16,185,129,.1); color: var(--ok); font-weight: 500;
+  }
+  #result:empty { display: none; }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+  .step {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1.1rem 1.2rem;
+  }
+  .step strong { display: block; margin-bottom: .35rem; font-size: 15px; }
+  .step p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+  .pin-guide {
+    position: fixed; top: 14px; right: 18px; max-width: 310px; z-index: 20;
+    background: var(--card); border: 1.5px solid var(--accent); border-radius: 12px;
+    padding: 11px 14px; box-shadow: 0 10px 28px rgba(37,99,235,.18); font-size: 13.5px; line-height: 1.55;
+  }
+  .pin-guide strong { color: var(--accent); display: block; margin-bottom: 3px; font-size: 14px; }
+  @media (max-width: 780px) { .pin-guide { position: static; max-width: none; margin: 16px 1.5rem 0; } }
+</style>
+</head>
+<body>
+<aside class="pin-guide">
+  <strong>↗ 推荐操作：固定到顶部工具栏</strong>
+  点击浏览器右上角「扩展 🧩」图标，点亮本插件旁边的<strong>「图钉 📌」</strong>，以后在任何网页都能在地址栏旁一眼找到！
+</aside>
+<main>
+  <span class="badge">AI Web Translator v2.0 · 免费开源 · 离线模型已就绪</span>
+  <h1>开箱即用的网页与论文双语阅读</h1>
+  <p class="lead">开源英语译简体中文神经网络模型已随扩展装入本机。无需注册账号、无需填写 API Key，断网也能秒出译文，全部功能永久免费。</p>
+
+  <section class="demo-card">
+    <blockquote id="sample" lang="en">The library opens at nine every morning.</blockquote>
+    <div class="btn-row">
+      <button id="try">立即本机试译这句话</button>
+      <a class="btn-link ghost" href="studio.html">打开双语论文与文档工作台 →</a>
+    </div>
+    <p id="result" role="status"></p>
+  </section>
+
+  <div class="steps">
+    <div class="step">
+      <strong>1. 悬浮球一键双语</strong>
+      <p>打开任意英文网页或 ArXiv HTML 论文，点击右下角「译」（或按 Alt+T），自动保护公式与排版，再点一次立即还原。悬浮球支持自由拖拽贴边与悬停快捷菜单。</p>
+    </div>
+    <div class="step">
+      <strong>2. 划词词典与原地精译</strong>
+      <p>选中文字后点击末尾小蓝点即可就近查看译文。如配置了自己的云端模型 API Key，悬停任意段落点「✨ AI 精译」可原地升级大模型精译。</p>
+    </div>
+    <div class="step">
+      <strong>3. 免费无限双语导出</strong>
+      <p>在悬浮球菜单或工具栏面板中，可将已翻译的文章一键导出为保留标题、公式、代码与表格的双语 Markdown、双栏 HTML 或打印级 PDF。</p>
+    </div>
+  </div>
+</main>
+<script src="start.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Web Translator 隐私政策 (Privacy Policy)</title>
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    max-width: 46em; margin: 3em auto; padding: 0 1.4em 4em;
+    font: 15.5px/1.8 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", system-ui, sans-serif;
+    color: #1f2937; background: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    body { color: #e2e8f0; background: #0f141c; }
+    .box { background: #161d27 !important; border-color: #273447 !important; }
+    a { color: #60a5fa; }
+  }
+  h1 { font-size: 1.85em; line-height: 1.3; margin-bottom: .3em; }
+  h2 { font-size: 1.25em; margin-top: 1.8em; border-bottom: 1px solid rgba(128,128,128,.2); padding-bottom: .3em; }
+  .meta { color: #64748b; font-size: .9em; margin-bottom: 1.8em; }
+  .box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1em 1.2em; margin: 1.2em 0; }
+  ul { padding-left: 1.3em; }
+  li { margin-bottom: .45em; }
+</style>
+</head>
+<body>
+<main>
+  <h1>AI Web Translator 隐私政策 (Privacy Policy)</h1>
+  <p class="meta">适用版本：开源桌面浏览器扩展 v2.0 及后续版本 · 最后更新日期：2026 年 12 月</p>
+
+  <div class="box">
+    <strong>核心隐私承诺 (Privacy Commitment)：</strong>AI Web Translator 是一款完全开源、免费的本地优先浏览器扩展。默认采用<strong>纯本机离线推理</strong>，不包含任何开发者自建服务器、遥测埋点、浏览历史收集、第三方统计分析或广告 SDK。除非你主动触发翻译，否则扩展不会读取或对外传输任何网页正文。
+  </div>
+
+  <h2>1. 网页与文档内容如何处理</h2>
+  <p>当你主动点击页面悬浮球、快捷键（Alt+T）、划词按钮、右键菜单或在「双语文档工作台」点击翻译时，扩展严格按你选择的引擎处理待译文本：</p>
+  <ul>
+    <li><strong>内置离线翻译（默认）：</strong>使用随扩展包分发的开源 Bergamot WebAssembly 引擎与 Mozilla 英译简中模型，在浏览器本地工作线程（Offscreen Web Worker）中完成推理。<strong>正文全程不离开你的设备，断网亦可运行。</strong></li>
+    <li><strong>浏览器本机翻译：</strong>调用浏览器内置的 <code>Translator</code> API 在设备本地完成翻译；浏览器自身可能按需向浏览器厂商下载对应语言包。</li>
+    <li><strong>在线快译（微软 Azure Translator，可选）：</strong>仅当你手动选择该模式并填入你自己的 Azure 密钥时，将待译文本与语言代码通过 HTTPS 直接发送至微软官方端点（<code>api.cognitive.microsofttranslator.com</code>）。</li>
+    <li><strong>云端 AI 翻译与段落精译（可选）：</strong>仅当你切换至云端模式，或主动对指定段落点击「✨ AI 精译」时，将待译文本、目标语言、术语表和自定义指令通过 HTTPS 发送至你自行配置的模型接口（如 DeepSeek、OpenAI、Anthropic 或本地 Ollama）。</li>
+  </ul>
+
+  <h2>2. 本机存储的数据（chrome.storage.local）</h2>
+  <ul>
+    <li><strong>设置与自填 API 密钥：</strong>你的语言偏好、主题样式、域名停用名单及自行填写的 API Key 均仅保存在当前浏览器的本地扩展存储（<code>chrome.storage.local</code>，已启用 <code>TRUSTED_CONTEXTS</code> 隔离保护，网页脚本无法读取），绝不会上传给扩展作者或无关第三方。</li>
+    <li><strong>本地译文缓存与导出：</strong>启用缓存时，本机仅保存原文哈希摘要与对应译文以加速重复访问，你可随时在「高级 → 清空翻译缓存」中一键清除。双语导出（Markdown / HTML / PDF）完全在浏览器本地完成文件生成。</li>
+  </ul>
+
+  <h2>3. 扩展权限说明</h2>
+  <ul>
+    <li><code>storage</code>：在本机保存用户偏好设置、自填 API Key 与本地译文缓存。</li>
+    <li><code>offscreen</code>：在扩展本地 Offscreen 文档的工作线程中加载并运行 WebAssembly 离线翻译模型。</li>
+    <li><code>activeTab</code> 与主机权限（<code>&lt;all_urls&gt;</code>）：在用户访问的英文网页上注入双语译文与划词按钮，并在后台 Service Worker 中请求用户自选的云端翻译接口（避免页面 CORS / CSP 限制）。</li>
+    <li><code>contextMenus</code>：提供右键翻译选中文字、段落 AI 精译、导出双语 Markdown 与还原原文菜单。</li>
+  </ul>
+
+  <h2>4. 开源许可与问题反馈</h2>
+  <p>本扩展及内置离线推理组件均遵循开源许可协议（详见 <a href="https://github.com/JAZZYCY/ai-web-translator/blob/main/LICENSE" target="_blank" rel="noopener">MPL-2.0</a> 与 <a href="https://github.com/JAZZYCY/ai-web-translator/blob/main/THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener">第三方开源声明</a>）。全部网络请求源码完全公开可审计，如需反馈问题或咨询隐私事宜，请通过 <a href="https://github.com/JAZZYCY/ai-web-translator/issues" target="_blank" rel="noopener">GitHub Issues</a> 或 Microsoft Edge Add-ons 商店支持页面联系维护者。</p>
+</main>
+</body>
+</html>

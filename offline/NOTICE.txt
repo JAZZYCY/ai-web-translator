@@ -1,0 +1,15 @@
+Bundled English to Simplified Chinese translation
+
+Bergamot Translator, @browsermt/bergamot-translator 0.4.9, MPL-2.0.
+The bundled worker JavaScript and WebAssembly files come from the npm package.
+Corresponding source, submodule versions and build instructions:
+https://github.com/browsermt/bergamot-translator/tree/8cc5d0495479c9ec56eafafd6bcd7fb5b929ca98
+
+Mozilla Firefox Translations, en -> zh-Hans, model version 2.0, MPL-2.0.
+Original weights and vocabularies are provided unchanged in the model directory.
+Training pipeline and model licensing: https://github.com/mozilla/translations
+Original files and SHA-256 hashes:
+https://firefox.settings.services.mozilla.com/v1/buckets/main/collections/translations-models/records?fromLang=en&toLang=zh-Hans&version=2.0
+
+See MPL-2.0.txt for the license. These third-party components remain available
+under their respective licenses when distributed with AI Web Translator.

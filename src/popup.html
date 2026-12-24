@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Web Translator</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="dot" id="statusDot"></span>
+      <span class="name">AI Web Translator</span>
+      <span class="oss-pill">开源免费</span>
+    </div>
+    <span class="ver">v2.0.0</span>
+  </header>
+
+  <div class="pin-banner" id="pinBanner" hidden>
+    <span>📌 <strong>找入口小技巧：</strong>点击浏览器右上角「扩展 🧩」列表里本插件旁的<strong>图钉图标</strong>，即可固定到地址栏旁随时一键打开！</span>
+    <button class="pin-close" id="closePinTip" title="不再提示">×</button>
+  </div>
+
+  <div class="mute-banner" id="siteMutedBanner" hidden>
+    <span id="siteMutedText">🙈 当前网站已隐藏页面悬浮球</span>
+    <button class="btn mini primary" id="restoreSiteFabBtn" style="flex:0 0 auto;">一键恢复显示</button>
+  </div>
+
+  <div class="pdf-banner" id="pdfBanner" hidden>
+    <div class="pdf-text" id="pdfBannerText">检测到当前标签页为 PDF 文档</div>
+    <div class="pdf-btns">
+      <button class="btn mini primary" id="arxivBridgeBtn" hidden>高保真 HTML 论文版</button>
+      <button class="btn mini" id="pdfStudioBtn">打开双语工作台</button>
+    </div>
+  </div>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="trans" role="tab">翻译</button>
+    <button class="tab" data-tab="api" role="tab">云端设置</button>
+    <button class="tab" data-tab="adv" role="tab">高级</button>
+  </nav>
+
+  <main>
+    <!-- Tab 1: Translation -->
+    <section class="pane active" data-pane="trans">
+      <label class="field">
+        <span>翻译方式</span>
+        <select id="engine">
+          <option value="bundled">内置离线翻译 · 英语 → 简体中文（免 Key 秒译）</option>
+          <option value="local">浏览器本机翻译 · 多语言（需语言包）</option>
+          <option value="fast">在线快译 · 微软 Azure Translator</option>
+          <option value="cloud">云端 AI 大模型 · 自填 API Key</option>
+        </select>
+      </label>
+
+      <p class="note card-note" id="bundledConfig">
+        ✔ 开源英译中离线模型已随扩展就绪（支持链接与论文公式保护）。打开英文网页点击右下角「译」，或划词点击小蓝点，断网亦可使用。
+      </p>
+
+      <div id="fastConfig" class="sub-box" hidden>
+        <p class="note">正文直接发往微软全球端点，使用你自己的 Azure Translator 资源。</p>
+        <label class="field"><span>Azure Translator 密钥</span><input id="azureKey" type="password" autocomplete="off" spellcheck="false" placeholder="粘贴 Azure 订阅密钥"></label>
+        <label class="field"><span>资源区域（全球资源可留空）</span><input id="azureRegion" type="text" placeholder="例如 eastasia" spellcheck="false"></label>
+        <div class="row">
+          <button class="btn ghost" id="fastTest">用示例句测试</button>
+          <a class="ext-link" href="https://learn.microsoft.com/azure/ai-services/translator/create-translator-resource" target="_blank" rel="noopener">获取密钥说明</a>
+        </div>
+        <p class="note" id="fastOut" role="status"></p>
+      </div>
+
+      <div id="localConfig" class="sub-box" hidden>
+        <p class="note">首次使用由浏览器下载语言包。若进度停滞，可在浏览器打开 <code>edge://components</code> 或 <code>chrome://components</code> 检查更新。</p>
+        <button class="btn ghost" id="checkPack">检查本机语言包</button>
+        <p class="note" id="packOut" role="status"></p>
+      </div>
+
+      <label class="field" id="sourceField">
+        <span>原文语言（本机与在线快译）</span>
+        <input id="sourceLang" type="text" list="sourceList" placeholder="自动读取网页语言，或填写 en、ja 等">
+        <datalist id="sourceList">
+          <option value="en"><option value="ja"><option value="zh"><option value="de"><option value="fr"><option value="ko"><option value="es">
+        </datalist>
+      </label>
+
+      <div class="grid2">
+        <label class="field" id="targetField">
+          <span>目标语言</span>
+          <input id="targetLang" type="text" list="langList" placeholder="简体中文">
+          <datalist id="langList">
+            <option value="简体中文"><option value="繁體中文"><option value="English">
+            <option value="日本語"><option value="한국어"><option value="Français">
+            <option value="Deutsch"><option value="Español"><option value="Русский">
+            <option value="Português"><option value="Italiano"><option value="العربية">
+          </datalist>
+        </label>
+        <label class="field">
+          <span>显示模式</span>
+          <select id="mode">
+            <option value="bilingual">双语对照</option>
+            <option value="only">仅译文（隐藏原文）</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="grid2">
+        <label class="field">
+          <span>译文视觉样式</span>
+          <select id="themeStyle">
+            <option value="classic">经典柔和</option>
+            <option value="quote">学术左线（推荐读论文）</option>
+            <option value="underline">虚线批注</option>
+            <option value="learning">沉浸学习（悬停显译文）</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>插入排版策略</span>
+          <select id="insertPosition">
+            <option value="auto">智能防破版（推荐）</option>
+            <option value="after">段落下方</option>
+            <option value="inside">段落容器内部</option>
+          </select>
+        </label>
+      </div>
+
+      <details>
+        <summary>更多阅读与净化选项</summary>
+        <div class="switches">
+          <label class="sw"><input type="checkbox" id="skipNavChrome"><span>智能过滤顶部导航栏、页脚与面包屑噪音</span></label>
+          <label class="sw"><input type="checkbox" id="skipSameLang"><span>跳过已是目标语言的段落</span></label>
+          <label class="sw"><input type="checkbox" id="dictMode"><span>云端划单个英文词时启用词典音标释义模式</span></label>
+          <label class="sw"><input type="checkbox" id="cacheEnabled"><span>启用本地翻译缓存（二次打开秒显）</span></label>
+          <label class="sw"><input type="checkbox" id="showFab"><span>显示网页可拖拽悬浮球</span></label>
+          <label class="sw"><input type="checkbox" id="autoDynamic"><span>自动翻译滚动动态加载的内容</span></label>
+        </div>
+      </details>
+
+      <div class="row">
+        <button class="btn primary" id="runBtn">翻译当前页</button>
+        <button class="btn ghost" id="restoreBtn">还原</button>
+      </div>
+
+      <div class="quick-tools">
+        <button class="btn mini ghost" id="popExportMd" title="将当前已译网页导出为双语 Markdown">📄 导出 MD</button>
+        <button class="btn mini ghost" id="popExportHtml" title="导出支持左右双栏切换的独立网页">🌐 双栏 HTML</button>
+        <button class="btn mini ghost" id="popExportPdf" title="排版打印或另存为双语 PDF">🖨️ 存为 PDF</button>
+        <button class="btn mini ghost" id="openStudioBtn" title="打开独立双语文档与论文工作台">📚 文档工作台</button>
+      </div>
+
+      <p class="note">快捷键 <kbd>Alt</kbd>+<kbd>T</kbd>；悬停悬浮球可秒切样式/导出；悬停任意译文可点「✨ AI 精译」。</p>
+    </section>
+
+    <!-- Tab 2: Cloud API -->
+    <section class="pane" data-pane="api">
+      <div class="presets" id="presets"></div>
+
+      <label class="field">
+        <span>接口协议</span>
+        <select id="provider">
+          <option value="openai">OpenAI 兼容 (/chat/completions)</option>
+          <option value="anthropic">Anthropic 原生 (/v1/messages)</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span>Base URL</span>
+        <input id="baseUrl" type="text" spellcheck="false" placeholder="https://api.deepseek.com/v1">
+      </label>
+
+      <label class="field">
+        <span>API Key</span>
+        <input id="apiKey" type="password" spellcheck="false" placeholder="sk-...">
+      </label>
+
+      <label class="field">
+        <span>模型名称</span>
+        <div class="input-action">
+          <input id="model" type="text" list="fetchedModels" spellcheck="false" placeholder="deepseek-flash">
+          <button class="btn mini ghost" id="fetchModelsBtn" type="button" title="从当前接口拉取可用模型列表">拉取列表</button>
+        </div>
+        <datalist id="fetchedModels"></datalist>
+      </label>
+
+      <div class="row">
+        <button class="btn ghost" id="testBtn">测试连接</button>
+        <span class="hint" id="testOut"></span>
+      </div>
+      <p class="note">提示：保持「内置离线翻译」也可随时在网页上对重点段落点击「✨ AI 精译」按需调用此处模型。密钥仅保存在本机浏览器中且不经过任何第三方中转，<a class="ext-link" href="https://github.com/JAZZYCY/ai-web-translator/blob/main/src/background.js" target="_blank" rel="noopener">查看开源源码自查</a>。</p>
+    </section>
+
+    <!-- Tab 3: Advanced -->
+    <section class="pane" data-pane="adv">
+      <div class="switches">
+        <label class="sw"><input type="checkbox" id="disableThinking"><span>关闭思考模式（DeepSeek 默认开启，关闭可显著提速省费）</span></label>
+      </div>
+
+      <div class="grid2">
+        <label class="field">
+          <span>并发批数</span>
+          <input id="concurrency" type="number" min="1" max="8" step="1">
+        </label>
+        <label class="field">
+          <span>每批字符预算</span>
+          <input id="batchChars" type="number" min="400" max="6000" step="100">
+        </label>
+      </div>
+      <div class="grid2">
+        <label class="field">
+          <span>单段切分上限</span>
+          <input id="maxSegChars" type="number" min="200" max="6000" step="100">
+        </label>
+        <label class="field">
+          <span>temperature</span>
+          <input id="temperature" type="number" min="0" max="2" step="0.1">
+        </label>
+      </div>
+
+      <label class="field">
+        <span>术语表（每行 <code>原文=译名</code>）</span>
+        <textarea id="glossary" rows="3" spellcheck="false" placeholder="Transformer=变换器&#10;embedding=嵌入"></textarea>
+      </label>
+
+      <label class="field">
+        <span>附加翻译指令（追加到云端系统提示）</span>
+        <textarea id="customInstruction" rows="2" spellcheck="false" placeholder="例：计算机专业术语在首次出现时括注英文原词"></textarea>
+      </label>
+
+      <label class="field">
+        <span>停用域名黑名单（逗号或换行分隔）</span>
+        <textarea id="blocklist" rows="2" spellcheck="false" placeholder="mail.google.com&#10;localhost"></textarea>
+      </label>
+
+      <div class="row">
+        <button class="btn ghost" id="clearCacheBtn">清空翻译缓存</button>
+        <span class="hint" id="cacheOut"></span>
+      </div>
+      <div class="row">
+        <button class="btn ghost" id="resetBtn">恢复默认设置</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span id="savedHint" class="hint">自动保存</span>
+    <span class="sp"></span>
+    <a href="../docs/studio.html" target="_blank" rel="noopener">工作台</a>
+    <a href="../docs/start.html" target="_blank" rel="noopener">入门指南</a>
+    <a href="../docs/privacy.html" target="_blank" rel="noopener">隐私说明</a>
+    <a href="https://github.com/JAZZYCY/ai-web-translator" target="_blank" rel="noopener">GitHub</a>
+  </footer>
+
+  <script src="reader.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

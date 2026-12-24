@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Inside the Attention Mechanism</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: #faf8f4; color: #1d232a;
+    font: 16px/1.75 "Charter", "Georgia", "Times New Roman", serif;
+  }
+  .page { max-width: 760px; margin: 0 auto; padding: 56px 28px 120px; }
+  .kicker {
+    font-family: "Segoe UI", system-ui, sans-serif; font-size: 11.5px;
+    letter-spacing: 1.6px; text-transform: uppercase; color: #a8683c; margin-bottom: 14px;
+  }
+  h1 { font-size: 38px; line-height: 1.2; margin: 0 0 18px; letter-spacing: -.4px; }
+  .lede { font-size: 18px; color: #4a5560; margin: 0 0 30px; }
+  .meta {
+    font-family: "Segoe UI", system-ui, sans-serif; font-size: 12.5px;
+    color: #8890972; color: #889097; border-bottom: 1px solid #e3ded4;
+    padding-bottom: 18px; margin-bottom: 34px;
+  }
+  h2 {
+    font-family: "Segoe UI", system-ui, sans-serif; font-size: 21px; font-weight: 650;
+    margin: 40px 0 12px; letter-spacing: -.2px;
+  }
+  p { margin: 0 0 18px; }
+  ul { margin: 0 0 20px; padding-left: 22px; }
+  li { margin-bottom: 8px; }
+  blockquote {
+    margin: 26px 0; padding: 4px 0 4px 20px; border-left: 3px solid #cbb184;
+    color: #46505a; font-style: italic;
+  }
+  pre {
+    background: #1e242c; color: #d8e2ec; padding: 16px 18px; border-radius: 8px;
+    font: 13px/1.6 ui-monospace, "Cascadia Code", Consolas, monospace; overflow-x: auto;
+  }
+  table { width: 100%; border-collapse: collapse; margin: 22px 0; font-family: "Segoe UI", system-ui, sans-serif; font-size: 14px; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid #e3ded4; }
+  th { font-size: 12px; letter-spacing: .6px; text-transform: uppercase; color: #7a828b; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="kicker">Machine Learning · Deep Dive</div>
+
+  <h1>Inside the Attention Mechanism</h1>
+
+  <p class="lede">Every capable language model shares one primitive: a way to decide which previous tokens matter right now. That primitive is attention.</p>
+
+  <div class="meta">By Dana Ellis · 11 min read · Updated November 2026</div>
+
+  <h2>Why attention replaced recurrence</h2>
+
+  <p>Recurrent networks compressed history into a single hidden state, and that bottleneck leaked information with every step. Attention throws the compression away. Each token keeps its own representation and queries the representations that came before it.</p>
+
+  <p>The key insight is that similarity should be learned, not hard-coded, so the model projects each token into three roles: a query, a key, and a value.</p>
+
+  <blockquote>Attention is best understood as a soft dictionary lookup: the query asks, the keys are compared, and the values are returned in proportion to the match.</blockquote>
+
+  <h2>The three projections</h2>
+
+  <ul>
+    <li><strong>Query</strong> encodes what the current token is looking for.</li>
+    <li><strong>Key</strong> advertises what each stored token contains.</li>
+    <li><strong>Value</strong> carries the payload that gets mixed into the output.</li>
+  </ul>
+
+  <p>Scores are computed with a dot product, scaled by the square root of the head dimension, then normalised with a softmax so they form a probability distribution.</p>
+
+  <pre><code>scores = (Q @ K.T) / sqrt(d_k)
+weights = softmax(scores)
+output = weights @ V</code></pre>
+
+  <h2>Costs and tradeoffs</h2>
+
+  <table>
+    <tr><th>Component</th><th>Complexity</th><th>Dominant cost</th></tr>
+    <tr><td>Score matrix</td><td>Quadratic in length</td><td>Memory for long context</td></tr>
+    <tr><td>Projection</td><td>Linear in length</td><td>Matrix multiply throughput</td></tr>
+    <tr><td>Softmax</td><td>Linear in length</td><td>Numerical stability</td></tr>
+  </table>
+
+  <p>Multi-head attention runs several of these lookups in parallel, each with its own projections, then concatenates the results. Different heads reliably specialise: some track syntax, others resolve pronouns.</p>
+</div>
+</body>
+</html>

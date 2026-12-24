@@ -1,0 +1,29 @@
+{
+  "extName": {
+    "message": "AI Web Translator - Open-Source Bilingual Reader"
+  },
+  "extDesc": {
+    "message": "Open-source bilingual web & paper reader with built-in offline EN-ZH model, math formula protection, and Markdown/PDF export."
+  },
+  "actionTitle": {
+    "message": "AI Web Translator"
+  },
+  "cmdToggle": {
+    "message": "Translate / restore current page"
+  },
+  "menuSelection": {
+    "message": "Translate selected text"
+  },
+  "menuRefine": {
+    "message": "Refine paragraph in-place with Cloud AI"
+  },
+  "menuPage": {
+    "message": "Translate full page bilingually"
+  },
+  "menuExportMd": {
+    "message": "Export page as bilingual Markdown"
+  },
+  "menuRestore": {
+    "message": "Restore original page"
+  }
+}
