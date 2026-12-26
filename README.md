@@ -5,6 +5,8 @@
 
 一款**完全开源、免费、本地优先**的网页与学术论文双语对照阅读浏览器扩展（支持 Microsoft Edge 与 Google Chrome）。
 
+**[从 Microsoft Edge 商店安装](https://microsoftedge.microsoft.com/addons/detail/nhmlpifhofpibaknfmidfffgjekipdhp)**
+
 随包内置开源英译简中神经网络模型（Bergamot WebAssembly + Mozilla Firefox Translations 2.0），**安装后断网即可使用，无需注册账号、无需申请 API Key、零遥测追踪**；同时支持按需接入用户自己的云端大模型（DeepSeek / OpenAI / Anthropic / 本地 Ollama）对重点段落进行原地 AI 精译。
 
 ![桌面双语阅读效果](docs/after.png)
@@ -40,7 +42,7 @@
 ## 安装方式
 
 ### 方式一：官方商店安装（推荐，无需开发者模式）
-- **Microsoft Edge Add-ons**：审核上架后直接点击「获取」一键安装。
+用 Edge 打开 [AI Web Translator 商店页面](https://microsoftedge.microsoft.com/addons/detail/nhmlpifhofpibaknfmidfffgjekipdhp)，点击「获取」，然后按提示确认添加扩展。
 
 ### 方式二：从源码本地加载（开发 / 测试）
 1. 克隆本仓库：
